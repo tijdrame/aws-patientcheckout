@@ -5,9 +5,9 @@ codeuri = "C:\\aws\\patientcheckout\\patientcheckout"
 runtime = "java25"
 architecture = "x86_64"
 handler = "com.emard.aws.lambda.s3sns.PatientCheckoutLambda::handler"
-source_hash = "c05514c19f979b00b9c33a000a9bbaa6c382e3eb011bcd277d6b98f34a56a833"
+source_hash = "bb3fabea7c098802de038d44b2d926e6fe3ded8b812a21992ad487b0f19c7542"
 manifest_hash = ""
 packagetype = "Zip"
-functions = ["PatientCheckoutFunction", "BillManagementFunction"]
+functions = ["PatientCheckoutFunction", "BillManagementFunction", "ErreorHandlingFunction"]
 
 [layer_build_definitions]

@@ -44,7 +44,7 @@ public class PatientCheckoutLambda {
                 e.printStackTrace(new PrintWriter(stringWriter));
                 logger.log(stringWriter.toString());*/
                 log.error("Exception is :", e);
-                //throw new RuntimeException(e);
+                throw new RuntimeException(e);
             }
         });
 

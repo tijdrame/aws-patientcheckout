@@ -15,6 +15,8 @@ Globals:
     MemorySize: 512
 
 Resources:
+  PatientCheckoutDLQ:
+    Type: AWS::SNS::Topic
   PatientCheckoutBucket:
     Type: AWS::S3::Bucket
     Properties:
@@ -26,7 +28,9 @@ Resources:
     Properties:
       CodeUri: patientcheckout
       Handler: com.emard.aws.lambda.s3sns.PatientCheckoutLambda::handler
-      
+      DeadLetterQueue:
+        Type: SNS
+        TargetArn: !Ref PatientCheckoutDLQ
       Policies:
         - S3ReadPolicy:
             BucketName: !Sub ${AWS::StackName}-${AWS::AccountId}-${AWS::Region}
@@ -54,3 +58,14 @@ Resources:
           Properties:
             Topic: !Ref PatientCheckoutTopic
 
+  ErreorHandlingFunction:
+    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Properties:
+      CodeUri: patientcheckout
+      Handler: com.emard.aws.lambda.s3sns.errorhadling.ErrorHandler::handler
+      
+      Events:
+        SNSEvent:
+          Type: SNS # More info about API Event Source: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#api
+          Properties:
+            Topic: !Ref PatientCheckoutDLQ
